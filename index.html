@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal oficial de turismo de Estonia: naturaleza, cultura milenaria y sociedad digital de vanguardia.">
+  <title>Discover Estonia | Inicio</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Encabezado con menús desplegables e internacionalización -->
+  <header class="site-header">
+    <div class="logo">DISCOVER ESTONIA</div>
+    <nav class="main-nav" aria-label="Menú principal de navegación">
+      <ul>
+        <li><a href="index.html" aria-current="page" data-i18n="navInicio">Inicio</a></li>
+        <li class="has-dropdown">
+          <a href="naturaleza.html" aria-haspopup="true" aria-expanded="false" data-i18n="navNaturaleza">Naturaleza ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="naturaleza.html#tierra-title">Sauna de Humo</a></li>
+            <li><a href="naturaleza.html#right-title">Everyman's Right</a></li>
+            <li><a href="index.html#destinos">Parque Soomaa</a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <a href="cultura.html" aria-haspopup="true" aria-expanded="false" data-i18n="navCultura">Cultura & Tradición ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="cultura.html#canto-title">Festival Laulupidu</a></li>
+            <li><a href="cultura.html#patrones-title">Patrones Ancestrales</a></li>
+            <li><a href="cultura.html#gastro-title">Gastronomía Báltica</a></li>
+          </ul>
+        </li>
+        <li><a href="e-estonia.html" data-i18n="navTech">E-Estonia</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools" aria-label="Opciones de idioma">
+      <button type="button" id="btn-lang-es" class="lang-btn active-lang" lang="es">ES</button> |
+      <button type="button" id="btn-lang-en" class="lang-btn" lang="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner de Bienvenida con Slider Automático/Manual y Saludo Dinámico -->
+    <section id="hero-slider" class="hero" aria-labelledby="hero-title">
+      <button type="button" id="slider-prev" class="slider-control slider-prev" aria-label="Imagen anterior">&#10094;</button>
+      
+      <div class="hero-content">
+        <p id="dynamic-greeting" class="greeting-banner" aria-live="polite"></p>
+        <h1 id="hero-title">Descubre Estonia</h1>
+        <p id="hero-desc">Un portal hacia paisajes que parecen suspendidos en el tiempo, bogs cubiertos de niebla y una conexión pura con la naturaleza del norte.</p>
+        <a href="#destinos" class="hero-btn" data-i18n="ctaBtn">Explorar ahora</a>
+      </div>
+
+      <button type="button" id="slider-next" class="slider-control slider-next" aria-label="Siguiente imagen">&#10095;</button>
+      <div id="slider-dots" class="slider-dots" aria-label="Indicadores de diapositivas"></div>
+    </section>
+
+    <!-- Tres Mundos por Descubrir -->
+    <section class="container" aria-labelledby="descubrir-title">
+      <header>
+        <p class="section-tag" data-i18n="sec1Tag">Explora la diversidad</p>
+        <h2 id="descubrir-title" class="section-title" data-i18n="sec1Title">Tres mundos por descubrir</h2>
+      </header>
+      
+      <div class="grid-3">
+        <article class="card">
+          <img src="images/naturaleza-preview.jpg" alt="Bosque nevado y senderos de madera en Estonia">
+          <div class="card-body">
+            <h3 class="card-title">Naturaleza Intacta</h3>
+            <p class="card-text">Turbales milenarios, fauna salvaje y el derecho universal a conectar con la tierra.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/cultura-preview.jpg" alt="Persona luciendo traje típico estonio con bordados tradicionales">
+          <div class="card-body">
+            <h3 class="card-title">Cultura Viva</h3>
+            <p class="card-text">Festivales de canto monumentales y cascos medievales protegidos por la UNESCO.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/digital-preview.jpg" alt="Edificio tecnológico moderno en Tallin">
+          <div class="card-body">
+            <h3 class="card-title">Sociedad Digital</h3>
+            <p class="card-text">La primera nación 100% digital, referente mundial en startups y e-governance.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección Geográfica y Estadísticas -->
+    <section style="background-color: var(--color-bg-alt); width: 100%;" aria-labelledby="stats-title">
+      <div class="container">
+        <div class="geo-split-layout">
+          
+          <!-- Columna izquierda: Información y Mapa -->
+          <div class="geo-info">
+            <p class="section-tag-line">Estonia en cifras</p>
+            <h2 id="stats-title" class="section-title-large">Pequeño en escala, gigante en impacto</h2>
+            <p class="geo-desc">
+              Situado en el mar Báltico, Estonia conecta el norte con el este de Europa, ofreciendo una de las densidades de población más bajas y de mayor pureza ambiental del continente.
+            </p>
+            <div class="map-wrapper">
+              <img src="images/mapa-estonia.jpg" alt="Mapa topográfico estilizado del territorio de Estonia sobre curvas de nivel verdes" class="map-img">
+            </div>
+          </div>
+
+          <!-- Columna derecha: Tarjetas de estadísticas apiladas -->
+          <div class="stats-stack">
+            <article class="stat-card">
+              <p class="stat-value">45.339 km<sup>2</sup></p>
+              <h3 class="stat-label">SUPERFICIE TOTAL</h3>
+            </article>
+
+            <article class="stat-card">
+              <p class="stat-value">1.3 Millones</p>
+              <h3 class="stat-label">POBLACIÓN TOTAL</h3>
+            </article>
+
+            <article class="stat-card">
+              <p class="stat-value">51%</p>
+              <h3 class="stat-label">TERRITORIO DE BOSQUE SALVAJE</h3>
+            </article>
+
+            <article class="stat-card">
+              <p class="stat-value">2</p>
+              <h3 class="stat-label">SITIOS PATRIMONIO DE LA HUMANIDAD UNESCO</h3>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinos Destacados -->
+    <section id="destinos" class="container" aria-labelledby="destinos-title">
+      <header>
+        <p class="section-tag">Destinos únicos</p>
+        <h2 id="destinos-title" class="section-title">Lugares que te transformarán</h2>
+      </header>
+
+      <div class="grid-3">
+        <article class="card">
+          <img src="images/tallin.jpg" alt="Vista aérea de los techos rojos del casco antiguo de Tallin">
+          <div class="card-body">
+            <h3 class="card-title">Tallin Medieval</h3>
+            <p class="card-text">Calles empedradas y arquitectura gótica preservada intacta desde el siglo XIII.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/soomaa.jpg" alt="Pasarela de madera cruzando el parque nacional Soomaa">
+          <div class="card-body">
+            <h3 class="card-title">Parque Soomaa</h3>
+            <p class="card-text">Famoso por su quinta estación del año con paseos en canoa entre bosques anegados.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/saaremaa.jpg" alt="Molino de viento tradicional en prados verdes de Saaremaa">
+          <div class="card-body">
+            <h3 class="card-title">Isla de Saaremaa</h3>
+            <p class="card-text">Paz costera, fortalezas históricas y cráteres de meteoritos ancestrales.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Formulario Accesible -->
+    <section class="subscribe-full" aria-labelledby="form-title">
+      <div class="container">
+        <h2 id="form-title" class="section-title">¿Listo para empezar tu viaje báltico?</h2>
+        <p class="card-text">Suscríbete para recibir guías exclusivas, recomendaciones de temporada e itinerarios.</p>
+        
+        <form class="inline-form" action="#" method="POST">
+          <label for="email-boletin" class="sr-only">Correo electrónico para suscripción</label>
+          <input type="email" id="email-boletin" name="email" placeholder="Introduce tu correo electrónico" required>
+          <button type="submit">Suscribirme</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página estructurado -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>DISCOVER ESTONIA</h3>
+        <p>Descubre el secreto mejor guardado del norte de Europa: naturaleza infinita, cultura ancestral e innovación pura.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Planificar</h3>
+        <ul>
+          <li><a href="#">Destinos</a></li>
+          <li><a href="#">Cómo llegar</a></li>
+          <li><a href="#">Alojamiento</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="#">Prensa</a></li>
+          <li><a href="#">Oficinas de turismo</a></li>
+          <li><a href="#">Sostenibilidad</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Conéctate</h3>
+        <ul>
+          <li><a href="#" aria-label="Instagram de Discover Estonia">Instagram</a></li>
+          <li><a href="#" aria-label="Facebook de Discover Estonia">Facebook</a></li>
+          <li><a href="#" aria-label="YouTube de Discover Estonia">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Visit Estonia. Todos los derechos reservados.</p>
+      <div>
+        <a href="#">Privacidad</a> | <a href="#">Accesibilidad</a> | <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

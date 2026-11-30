@@ -1,0 +1,789 @@
+/* ==========================================================
+   1. RESET Y VARIABLES GLOBALES (Accesibilidad y colores)
+   ========================================================== */
+:root {
+--color-primary: #1c2826;     /* Verde oscuro institucional */
+  --color-accent: #d97736;      /* Ocre / naranja de acento */
+  
+  /* Tonos crema del prototipo */
+  --color-bg-base: #faf8f5;     /* Tono crema general de la imagen */
+  --color-bg-light: #f2eee9;    /* Tono crema ligeramente más oscuro para franjas full-width */
+  
+  --color-bg-alt: #273633;      /* Fondo secciones oscuras */
+  --color-text-main: #2b2b2b;   /* Contraste accesible */
+  --color-text-muted: #575757;
+  --color-white: #ffffff;
+  --font-serif: 'Georgia', serif;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-main);
+  background-color: var(--color-bg-base); /* Aplica el tono crema a todo el sitio */
+  line-height: 1.6;
+}
+
+/* Las tarjetas mantienen fondo blanco para resaltar sobre el fondo crema */
+.card {
+  background: transparent;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================
+   2. ENCABEZADO Y NAVEGACIÓN GLOBAL
+   ========================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  background-color: rgba(255, 255, 255, 0.95);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  border-bottom: 1px solid #e0e0e0;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+}
+
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.8rem;
+}
+
+.main-nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding-bottom: 4px;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.header-tools {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================
+   3. SECCIONES GENERALES, HERO Y GRILLAS
+   ========================================================== */
+.hero {
+  position: relative;
+  height: 65vh;
+  min-height: 400px;
+  background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.5)), url('../images/hero-home.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-white);
+  padding: 2rem;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  
+}
+
+.hero-btn {
+  display: inline-block;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  padding: 0.75rem 1.8rem;
+  border-radius: 4px;
+  font-weight: 600;
+  margin-top: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+.hero-btn:hover {
+  opacity: 0.9;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.section-tag {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: transparent;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 1.2rem 0;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-text {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================
+   4. ESTADÍSTICAS Y FORMULARIO (HOME)
+   ========================================================== */
+.dark-section {
+  background-color: var(--color-bg-alt);
+  color: var(--color-white);
+}
+
+/* Layout a 2 columnas para la sección geográfica */
+.geo-split-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* Columna izquierda: Títulos, descripción y mapa */
+.section-tag-line {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-tag-line::before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  height: 2px;
+  background-color: var(--color-accent);
+}
+
+.section-title-large {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  line-height: 1.2;
+  color: var(--color-white);
+  margin-bottom: 2rem;
+}
+
+.geo-desc {
+  color: #c0ccc9;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  max-width: 480px;
+}
+
+.map-wrapper {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.map-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Columna derecha: Tarjetas estadísticas apiladas */
+.stats-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.stat-card {
+  background-color: #556b66; /* Tono verde oliva del wireframe */
+  border-radius: 12px;
+  padding: 1.8rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--color-accent); /* Color anaranjado/ocre */
+  margin-bottom: 0.6rem;
+  line-height: 1;
+}
+
+.stat-value sup {
+  font-size: 1.2rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #e5ecea;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+
+.subscribe-section {
+  background-color: var(--color-bg-light);
+  text-align: center;
+}
+
+.inline-form {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+.inline-form input[type="email"] {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.inline-form button {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ==========================================================
+   5. COMPONENTES DE NATURALEZA, CULTURA Y E-ESTONIA
+   ========================================================== */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.split-layout.reverse {
+  direction: rtl;
+}
+
+.split-layout.reverse > * {
+  direction: ltr;
+}
+
+.media-mosaic {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.2rem;
+}
+
+.stacked-media {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.mosaic-img {
+  border-radius: 6px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tech-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.tech-banner-blue {
+  background-color: #0b1ee8;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  border-radius: 6px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.rules-list {
+  list-style: none;
+  margin-top: 1.5rem;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.rule-icon {
+  width: 28px;
+  height: 28px;
+  background-color: var(--color-bg-alt);
+  color: var(--color-white);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.textile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.textile-img {
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ==========================================================
+   6. PIE DE PÁGINA GLOBAL
+   ========================================================== */
+.site-footer {
+  background-color: var(--color-primary);
+  color: #c9d1ce;
+  padding: 3rem 1.5rem 1.5rem;
+  font-size: 0.85rem;
+}
+
+.footer-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-col h3 {
+  color: var(--color-white);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+}
+.full-width-section {
+  width: 100vw;                 /* Ocupa el 100% del ancho visible de la pantalla */
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background-color: var(--color-bg-light); /* Color beige/gris claro */
+  padding: 4rem 0;
+}
+
+/* ==========================================================
+   9. ESTILOS PARA ELEMENTOS DINÁMICOS JAVASCRIPT (Fase 4)
+   ========================================================== */
+
+/* Menú desplegable accesible */
+.has-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  background-color: var(--color-white);
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  padding: 0.5rem 0;
+  z-index: 1100;
+  flex-direction: column;
+  gap: 0 !important;
+}
+
+.dropdown-menu.is-open {
+  display: flex;
+}
+
+.dropdown-menu li {
+  width: 100%;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--color-text-main);
+  border-bottom: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+  background-color: var(--color-bg-light);
+  color: var(--color-accent);
+}
+
+/* Botones de idioma interactivos */
+.lang-btn {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  padding: 2px 4px;
+}
+
+.lang-btn.active-lang {
+  font-weight: 700;
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+/* Insignia de saludo dinámico por hora/idioma */
+.greeting-banner {
+  display: inline-block;
+  background-color: rgba(28, 40, 38, 0.85);
+  color: #fca35d;
+  border: 1px solid rgba(252, 163, 93, 0.4);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+/* Controles del Slider Hero */
+.hero {
+  transition: background-image 0.6s ease-in-out;
+}
+
+.slider-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(28, 40, 38, 0.75);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+  z-index: 10;
+}
+
+.slider-control:hover {
+  background-color: var(--color-accent);
+}
+
+.slider-prev {
+  left: 1.5rem;
+}
+
+.slider-next {
+  right: 1.5rem;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.6rem;
+  z-index: 10;
+}
+
+.slider-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--color-white);
+  background-color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 0;
+}
+
+.slider-dot.active {
+  background-color: var(--color-accent);
+  transform: scale(1.2);
+}
+
+/* Adaptabilidad móvil para elementos dinámicos */
+@media (max-width: 768px) {
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    background-color: var(--color-bg-light);
+    margin-top: 0.4rem;
+  }
+
+  .slider-control {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .slider-prev {
+    left: 0.6rem;
+  }
+
+  .slider-next {
+    right: 0.6rem;
+  }
+}
+
+/* ==========================================================
+   9. ESTILOS PARA ELEMENTOS DINÁMICOS JAVASCRIPT (Fase 4)
+   ========================================================== */
+
+/* Menú desplegable accesible */
+.has-dropdown {
+  position: relative;
+}
+
+.main-nav .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background-color: var(--color-white);
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  padding: 0.5rem 0;
+  z-index: 1100;
+  flex-direction: column;
+  gap: 0;
+}
+
+.main-nav .dropdown-menu.is-open {
+  display: flex;
+}
+
+.dropdown-menu li {
+  width: 100%;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--color-text-main);
+  border-bottom: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+  background-color: var(--color-bg-light);
+  color: var(--color-accent);
+}
+
+/* Botones de idioma interactivos */
+.lang-btn {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  padding: 2px 4px;
+}
+
+.lang-btn.active-lang {
+  font-weight: 700;
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+/* Insignia de saludo dinámico por hora/idioma */
+.greeting-banner {
+  display: inline-block;
+  background-color: rgba(28, 40, 38, 0.85);
+  color: #fca35d;
+  border: 1px solid rgba(252, 163, 93, 0.4);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+/* Controles del Slider Hero */
+.hero {
+  transition: background-image 0.6s ease-in-out;
+}
+
+.slider-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(28, 40, 38, 0.75);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+  z-index: 10;
+}
+
+.slider-control:hover {
+  background-color: var(--color-accent);
+}
+
+.slider-prev {
+  left: 1.5rem;
+}
+
+.slider-next {
+  right: 1.5rem;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.6rem;
+  z-index: 10;
+}
+
+.slider-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--color-white);
+  background-color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 0;
+}
+
+.slider-dot.active {
+  background-color: var(--color-accent);
+  transform: scale(1.2);
+}
+
+/* Adaptabilidad móvil para elementos dinámicos */
+@media (max-width: 768px) {
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    background-color: var(--color-bg-light);
+    margin-top: 0.4rem;
+  }
+
+  .slider-control {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .slider-prev {
+    left: 0.6rem;
+  }
+
+  .slider-next {
+    right: 0.6rem;
+  }
+}
